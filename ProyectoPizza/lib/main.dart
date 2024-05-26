@@ -1,11 +1,19 @@
 import 'package:flutter/material.dart';
-import 'screens/Variados.dart';
-import 'screens/Login.dart';
-import 'screens/Register.dart';
-import 'screens/recuperar.dart';  // Importa la pantalla que creamos
+import 'package:provider/provider.dart';
+import 'screens/variados.dart';
+import 'screens/login.dart';
+import 'screens/register.dart';
+import 'screens/recuperar.dart';
+import 'screens/settings_screen.dart';
+import 'settings_model.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) => SettingsModel(),
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -13,18 +21,28 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-        useMaterial3: true,
-      ),
-      // Cambia MyHomePage por HomeScreen como pantalla principal
-      home: LoginScreen(),
-      routes: {
-        '/Recuperar': (context) => RecuperarPizza(),
-        '/Register': (context) => RegisterScreen(),
-        '/Variados': (context) => PizzaScreen(),
+    return Consumer<SettingsModel>(
+      builder: (context, settings, child) {
+        final brightness = settings.isDarkMode ? Brightness.dark : Brightness.light;
+        
+        return MaterialApp(
+          title: 'Flutter Demo',
+          theme: ThemeData(
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: Colors.deepPurple,
+              brightness: brightness,
+            ),
+            useMaterial3: true,
+            brightness: brightness,  // Asegúrate de que esto coincida con el ColorScheme
+          ),
+          home: const LoginScreen(),
+          routes: {
+            '/Recuperar': (context) => const RecuperarPizza(),
+            '/Register': (context) => const RegisterScreen(),
+            '/Variados': (context) => const PizzaScreen(),
+            '/Settings': (context) => const SettingsScreen(),
+          },
+        );
       },
     );
   }
