@@ -1,16 +1,27 @@
-// screens/recuperar_pizza.dart
 import 'package:flutter/material.dart';
 
 class RecuperarPizza extends StatefulWidget {
   const RecuperarPizza({super.key});
 
   @override
-  // ignore: library_private_types_in_public_api
   _RecuperarPizzaState createState() => _RecuperarPizzaState();
 }
 
 class _RecuperarPizzaState extends State<RecuperarPizza> {
   final TextEditingController _emailController = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
+
+  String? _validateEmail(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Por favor ingrese su correo electrónico';
+    }
+    // Validación de formato de correo electrónico simple
+    final emailRegex = RegExp(r'^[^@]+@[^@]+\.[^@]+');
+    if (!emailRegex.hasMatch(value)) {
+      return 'Por favor ingrese un correo electrónico válido';
+    }
+    return null;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -20,25 +31,31 @@ class _RecuperarPizzaState extends State<RecuperarPizza> {
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            TextField(
-              controller: _emailController,
-              keyboardType: TextInputType.emailAddress,
-              decoration: const InputDecoration(
-                labelText: 'Correo electrónico',
-                hintText: 'example@example.com',
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              TextFormField(
+                controller: _emailController,
+                keyboardType: TextInputType.emailAddress,
+                decoration: const InputDecoration(
+                  labelText: 'Correo electrónico',
+                  hintText: 'example@example.com',
+                ),
+                validator: _validateEmail,
               ),
-            ),
-            SizedBox(height: 16.0),
-            ElevatedButton(
-              onPressed: () {
-                // Aquí va el código para recuperar la cuenta
-              },
-              child: const Text('Recuperar'),
-            ),
-          ],
+              const SizedBox(height: 16.0),
+              ElevatedButton(
+                onPressed: () {
+                  if (_formKey.currentState!.validate()) {
+                    // Aquí va el código para recuperar la cuenta
+                  }
+                },
+                child: const Text('Recuperar'),
+              ),
+            ],
+          ),
         ),
       ),
     );

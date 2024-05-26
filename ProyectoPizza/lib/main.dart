@@ -1,10 +1,8 @@
-// main.dart
 import 'package:flutter/material.dart';
 import 'screens/Variados.dart';
 import 'screens/Login.dart';
 import 'screens/Register.dart';
-import 'screens/Login.dart';  // Importa la pantalla que creamos
-import 'screens/Recuperar.dart';  // Importa la pantalla que creamos
+import 'screens/recuperar.dart';  // Importa la pantalla que creamos
 
 void main() {
   runApp(const MyApp());
@@ -24,11 +22,9 @@ class MyApp extends StatelessWidget {
       // Cambia MyHomePage por HomeScreen como pantalla principal
       home: LoginScreen(),
       routes: {
-        '/Recuperar.dart': (context) => RecuperarPizza(),
-        '/Register.dart': (context) => RegisterScreen(),
-        '/Variados.dart': (context) => PizzaScreen(),
-
-        
+        '/Recuperar': (context) => RecuperarPizza(),
+        '/Register': (context) => RegisterScreen(),
+        '/Variados': (context) => PizzaScreen(),
       },
     );
   }
