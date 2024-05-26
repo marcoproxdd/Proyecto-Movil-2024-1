@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
+import 'customappBar.dart'; // Asegúrate de importar el nuevo widget
 
 class PizzaScreen extends StatelessWidget {
-  const PizzaScreen({Key? key});
+  const PizzaScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Tu Pizzeria'),
-        backgroundColor: Color.fromARGB(255, 107, 219, 97),
-      ),
+      appBar: const CustomAppBar(title: 'Tu Pizzeria'), // Usar CustomAppBar
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Center(
@@ -30,7 +28,7 @@ class PizzaScreen extends StatelessWidget {
                 },
                 child: const Text('Pizza Fiesta'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Color.fromARGB(255, 233, 132, 208),
+                  backgroundColor: const Color.fromARGB(255, 233, 132, 208),
                 ),
               ),
               const SizedBox(height: 40),
@@ -40,7 +38,7 @@ class PizzaScreen extends StatelessWidget {
                 },
                 child: const Text('Hawaiian Pizza'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Color.fromARGB(255, 230, 233, 83),
+                  backgroundColor: const Color.fromARGB(255, 230, 233, 83),
                 ),
               ),
               const SizedBox(height: 40),
@@ -50,7 +48,7 @@ class PizzaScreen extends StatelessWidget {
                 },
                 child: const Text('Bebidas'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Color.fromARGB(255, 125, 219, 172),
+                  backgroundColor: const Color.fromARGB(255, 125, 219, 172),
                 ),
               ),
               const SizedBox(height: 40),
@@ -60,10 +58,10 @@ class PizzaScreen extends StatelessWidget {
                 },
                 child: const Text('The Works'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Color.fromARGB(255, 92, 201, 77),
+                  backgroundColor: const Color.fromARGB(255, 92, 201, 77),
                 ),
               ),
-               ],
+            ],
           ),
         ),
       ),

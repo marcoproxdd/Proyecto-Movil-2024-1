@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'customappBar.dart'; // Asegúrate de importar el nuevo widget
 
 class RecuperarPizza extends StatefulWidget {
   const RecuperarPizza({super.key});
@@ -15,7 +16,6 @@ class _RecuperarPizzaState extends State<RecuperarPizza> {
     if (value == null || value.isEmpty) {
       return 'Por favor ingrese su correo electrónico';
     }
-    // Validación de formato de correo electrónico simple
     final emailRegex = RegExp(r'^[^@]+@[^@]+\.[^@]+');
     if (!emailRegex.hasMatch(value)) {
       return 'Por favor ingrese un correo electrónico válido';
@@ -26,9 +26,7 @@ class _RecuperarPizzaState extends State<RecuperarPizza> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Recuperar Pizza'),
-      ),
+      appBar: const CustomAppBar(title: 'Recuperar Pizza'), // Usar CustomAppBar
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Form(

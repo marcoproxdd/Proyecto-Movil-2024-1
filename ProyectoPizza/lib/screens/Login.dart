@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'customappBar.dart'; // Asegúrate de importar el nuevo widget
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 
-  static final _formKey = GlobalKey<FormState>();  // Hacer _formKey estático
+  static final _formKey = GlobalKey<FormState>(); // Hacer _formKey estático
 
   String? _validateEmail(String? value) {
     if (value == null || value.isEmpty) {
@@ -29,17 +30,7 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Pizza'),
-        actions: <Widget>[
-          IconButton(
-            icon: const Icon(Icons.settings),
-            onPressed: () {
-              Navigator.pushNamed(context, '/Settings');
-            },
-          ),
-        ],
-      ),
+      appBar: const CustomAppBar(title: 'Pizza'), // Usar CustomAppBar
       body: Padding(
         padding: const EdgeInsets.all(8.0),
         child: Form(

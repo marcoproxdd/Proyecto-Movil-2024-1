@@ -23,17 +23,20 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return Consumer<SettingsModel>(
       builder: (context, settings, child) {
-        final brightness = settings.isDarkMode ? Brightness.dark : Brightness.light;
-        
+        final brightness =
+            settings.isDarkMode ? Brightness.dark : Brightness.light;
+
         return MaterialApp(
           title: 'Flutter Demo',
+          debugShowCheckedModeBanner: false, // Ocultar el banner de depuración
           theme: ThemeData(
             colorScheme: ColorScheme.fromSeed(
               seedColor: Colors.deepPurple,
               brightness: brightness,
             ),
             useMaterial3: true,
-            brightness: brightness,  // Asegúrate de que esto coincida con el ColorScheme
+            brightness:
+                brightness, // Asegúrate de que esto coincida con el ColorScheme
           ),
           home: const LoginScreen(),
           routes: {
