@@ -1,105 +1,134 @@
 import 'package:flutter/material.dart';
-import 'customappBar.dart'; // Asegúrate de importar el nuevo widget
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:proyecto_pizza/screens/Register.dart';
+import 'package:proyecto_pizza/screens/Variados.dart';
 
-class LoginScreen extends StatelessWidget {
-  const LoginScreen({super.key});
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({Key? key}) : super(key: key);
 
-  static final _formKey = GlobalKey<FormState>(); // Hacer _formKey estático
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
 
-  String? _validateEmail(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'Por favor ingrese su correo electrónico';
-    }
-    final emailRegex = RegExp(r'^[^@]+@[^@]+\.[^@]+');
-    if (!emailRegex.hasMatch(value)) {
-      return 'Por favor ingrese un correo electrónico válido';
-    }
-    return null;
-  }
+class _LoginScreenState extends State<LoginScreen> {
+  final FirebaseAuth _auth = FirebaseAuth.instance;
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  TextEditingController _emailController = TextEditingController();
+  TextEditingController _passController = TextEditingController();
 
-  String? _validatePassword(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'Por favor ingrese su contraseña';
+  String _email = "";
+  String _password = "";
+
+  void _handleLogin() async {
+    try {
+      UserCredential userCredential = await _auth.signInWithEmailAndPassword(
+        email: _email,
+        password: _password,
+      );
+      print("Usuario: ${userCredential.user!.email}");
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => PizzaScreen(),
+        ),
+      );
+    } catch (e) {
+      print("Error durante el inicio de sesión: $e");
     }
-    if (value.length < 6) {
-      return 'La contraseña debe tener al menos 6 caracteres';
-    }
-    return null;
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const CustomAppBar(title: 'Pizza'), // Usar CustomAppBar
+      appBar: AppBar(
+        title: const Text("Login"),
+      ),
       body: Padding(
-        padding: const EdgeInsets.all(8.0),
+        padding: const EdgeInsets.all(16),
         child: Form(
           key: _formKey,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              TextFormField(
-                decoration: const InputDecoration(
-                  labelText: 'Email',
+            children: [
+              const Text(
+                "Inicio de Sesión",
+                style: TextStyle(
+                  fontSize: 36,
+                  fontWeight: FontWeight.bold,
                 ),
-                validator: _validateEmail,
               ),
+              const SizedBox(height: 30),
               TextFormField(
-                decoration: const InputDecoration(
-                  labelText: 'Contraseña',
+                controller: _emailController,
+                keyboardType: TextInputType.emailAddress,
+                decoration: InputDecoration(
+                  labelText: "Correo",
+                  prefixIcon: Icon(Icons.email),
+                  border: OutlineInputBorder(),
                 ),
-                obscureText: true,
-                validator: _validatePassword,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: <Widget>[
-                  TextButton(
-                    onPressed: () {
-                      Navigator.pushNamed(context, '/Recuperar');
-                    },
-                    child: const Text('¿Has olvidado la contraseña?'),
-                  ),
-                ],
-              ),
-              ElevatedButton(
-                onPressed: () {
-                  if (_formKey.currentState!.validate()) {
-                    Navigator.pushNamed(context, '/Variados');
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return "Por favor, introduzca su correo";
                   }
+                  return null;
                 },
-                child: const Text('Iniciar Sesión'),
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-                  const Text('¿Aún no tienes una cuenta?'),
-                  TextButton(
-                    onPressed: () {
-                      Navigator.pushNamed(context, '/Register');
-                    },
-                    child: const Text('Registrarse'),
-                  ),
-                ],
+                onChanged: (value) {
+                  setState(() {
+                    _email = value;
+                  });
+                },
               ),
               const SizedBox(height: 20),
-              const Text('Síguenos en nuestras redes:'),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-                  IconButton(
-                    onPressed: () {
-                      // Aquí puedes agregar el código para navegar a la página de Instagram
-                    },
-                    icon: const Icon(Icons.telegram),
+              TextFormField(
+                controller: _passController,
+                obscureText: true,
+                decoration: InputDecoration(
+                  labelText: "Contraseña",
+                  prefixIcon: Icon(Icons.lock),
+                  border: OutlineInputBorder(),
+                ),
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return "Por favor, introduzca su contraseña";
+                  }
+                  return null;
+                },
+                onChanged: (value) {
+                  setState(() {
+                    _password = value;
+                  });
+                },
+              ),
+              const SizedBox(height: 30),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () {
+                    if (_formKey.currentState!.validate()) {
+                      _handleLogin();
+                    }
+                  },
+                  child: const Text("Enviar"),
+                ),
+              ),
+              const SizedBox(height: 20),
+              GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) =>
+                          SignUpScreen(), // Cambiar a RegisterScreen
+                    ),
+                  );
+                },
+                child: Text(
+                  '¿No tienes cuenta? Regístrate aquí',
+                  style: TextStyle(
+                    color: Colors.blue,
+                    decoration: TextDecoration.underline,
                   ),
-                  IconButton(
-                    onPressed: () {
-                      // Aquí puedes agregar el código para navegar a la página de Facebook
-                    },
-                    icon: const Icon(Icons.facebook),
-                  ),
-                ],
+                ),
               ),
             ],
           ),

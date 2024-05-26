@@ -1,23 +1,37 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart'; // Importa Firebase Core
 import 'package:provider/provider.dart';
+import 'package:proyecto_pizza/firebase_options.dart';
+import 'package:proyecto_pizza/screens/Register.dart';
 import 'screens/variados.dart';
-import 'screens/login.dart';
-import 'screens/register.dart';
+import 'screens/Login.dart';
+import 'screens/Register.dart';
 import 'screens/recuperar.dart';
 import 'screens/settings_screen.dart';
 import 'settings_model.dart';
+import 'screens/auth_provider.dart'; // Agrega la importación de AuthProvider
 
-void main() {
+void main() async {
+  // Asegúrate de inicializar Firebase antes de que se ejecute runApp
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
   runApp(
-    ChangeNotifierProvider(
-      create: (context) => SettingsModel(),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => SettingsModel()),
+        ChangeNotifierProvider(
+            create: (_) => AuthProvider()), // Agrega AuthProvider aquí
+      ],
       child: const MyApp(),
     ),
   );
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  const MyApp({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -30,20 +44,21 @@ class MyApp extends StatelessWidget {
           title: 'Flutter Demo',
           debugShowCheckedModeBanner: false, // Ocultar el banner de depuración
           theme: ThemeData(
-            colorScheme: ColorScheme.fromSeed(
-              seedColor: Colors.deepPurple,
+            colorScheme: ColorScheme.fromSwatch(
+              primarySwatch: Colors.deepPurple, // Cambiado a fromSwatch
               brightness: brightness,
             ),
             useMaterial3: true,
             brightness:
                 brightness, // Asegúrate de que esto coincida con el ColorScheme
           ),
-          home: const LoginScreen(),
+          home: SignUpScreen(),
           routes: {
-            '/Recuperar': (context) => const RecuperarPizza(),
-            '/Register': (context) => const RegisterScreen(),
-            '/Variados': (context) => const PizzaScreen(),
-            '/Settings': (context) => const SettingsScreen(),
+            '/Recuperar.dart': (context) => RecuperarPizza(),
+            '/Register.dart': (context) => SignUpScreen(),
+            '/Variados.dart': (context) => PizzaScreen(),
+            '/Login.dart': (context) => LoginScreen(),
+            '/Settings.dart': (context) => const SettingsScreen(),
           },
         );
       },

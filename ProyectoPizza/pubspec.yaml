@@ -11,9 +11,11 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  provider: ^6.0.0
   cupertino_icons: ^1.0.2
-
+  firebase_core: ^2.31.1
+  firebase_auth: any
+  cloud_firestore: any
+  provider: any
 dev_dependencies:
   flutter_test:
     sdk: flutter
