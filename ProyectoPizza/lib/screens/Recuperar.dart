@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'customappBar.dart'; // Asegúrate de importar el nuevo widget
+import 'package:proyecto_pizza/screens/settings_screen.dart';
 
 class RecuperarPizza extends StatefulWidget {
   const RecuperarPizza({super.key});
@@ -26,7 +26,17 @@ class _RecuperarPizzaState extends State<RecuperarPizza> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const CustomAppBar(title: 'Recuperar Pizza'), // Usar CustomAppBar
+      appBar: AppBar(
+        title: const Text('Recuperar Pizza'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.settings),
+            onPressed: () {
+              Navigator.pushNamed(context, '/Settings');
+            },
+          ),
+        ],
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Form(

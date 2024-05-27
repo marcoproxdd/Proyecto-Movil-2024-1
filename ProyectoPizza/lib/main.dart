@@ -1,11 +1,12 @@
-// main.dart
 import 'package:flutter/material.dart';
-import '/screens/home_screen.dart';
-import '/screens/Login.dart';
-import '/screens/Register.dart';
-import '/screens/payment.dart';
-import 'screens/Recuperar.dart'; // Importa la pantalla que creamos
-
+import 'package:provider/provider.dart';
+import 'screens/home_screen.dart';
+import 'screens/login.dart';
+import 'screens/register.dart';
+import 'screens/payment.dart';
+import 'screens/recuperar.dart';
+import 'screens/settings_screen.dart';
+import 'settings_model.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 
@@ -14,7 +15,12 @@ void main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-  runApp(MyApp());
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) => SettingsModel(),
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -22,21 +28,31 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Milly Pizzeria',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-        useMaterial3: true,
-      ),
-      // Cambia MyHomePage por HomeScreen como pantalla principal
-      home: SignUpScreen(),
-      routes: {
-        '/Recuperar.dart': (context) => RecuperarPizza(),
-        '/Register.dart': (context) => SignUpScreen(),
-        '/Clasicos.dart': (context) => HomeScreen(),
-        '/payment.dart': (context) => PaymentScreen(),
-        '/Login.dart': (context) => LoginScreen(),
+    return Consumer<SettingsModel>(
+      builder: (context, settings, child) {
+        final brightness =
+            settings.isDarkMode ? Brightness.dark : Brightness.light;
+
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'Milly Pizzeria',
+          theme: ThemeData(
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: Colors.deepPurple,
+              brightness: brightness,
+            ),
+            useMaterial3: true,
+          ),
+          home: const LoginScreen(),
+          routes: {
+            '/Recuperar': (context) => const RecuperarPizza(),
+            '/Register': (context) => const SignUpScreen(),
+            '/Clasicos': (context) => HomeScreen(),
+            '/payment': (context) => const PaymentScreen(),
+            '/Login': (context) => const LoginScreen(),
+            '/Settings': (context) => const SettingsScreen(),
+          },
+        );
       },
     );
   }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../settings_model.dart';  // Asegúrate de importar el modelo correctamente
+import '../settings_model.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});

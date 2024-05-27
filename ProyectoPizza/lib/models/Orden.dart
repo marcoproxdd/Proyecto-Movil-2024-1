@@ -46,7 +46,7 @@ final premium = [
       precio: 17.50,
       imagen: "assets/images/sanguchito1.jpg",
       descripcion:
-          "Pancito con queso manaba tamaño XL fresquito DEL DÍA, filete de cerdo bañadito en bbq, capita de mozarella, salsita de cebolla con limón , lechuga, chifle crunchie pa tu corazón."),
+          "La pizza es colorida y vibrante, con ingredientes dispuestos para representar elementos famosos de TikTok, como el logo de la aplicación, movimientos de baile y tendencias virales."),
   Orden(
       id: 5,
       nombre: "Pizza Premium Italiana",
