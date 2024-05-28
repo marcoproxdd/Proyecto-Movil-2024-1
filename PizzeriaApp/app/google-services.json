@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "110125789771",
+    "project_id": "pizzeriaapp-9bf7c",
+    "storage_bucket": "pizzeriaapp-9bf7c.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:110125789771:android:54102ddff682173fa193ce",
+        "android_client_info": {
+          "package_name": "com.example.pizzeriaapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDg0iIS4jP7HXFoFtCoPOZbz26gYE4Oi8c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
