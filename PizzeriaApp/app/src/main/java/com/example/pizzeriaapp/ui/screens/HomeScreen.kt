@@ -6,25 +6,27 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavHostController
-import com.example.pizzeriaapp.viewmodel.PizzaViewModel
+import androidx.navigation.NavController
 
 @Composable
-fun HomeScreen(navController: NavHostController, pizzaViewModel: PizzaViewModel) {
+fun HomeScreen(navController: NavController) {
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(text = "Bienvenido a la pantalla de inicio", style = MaterialTheme.typography.h5)
-        Spacer(modifier = Modifier.height(16.dp))
-        Button(onClick = {
-            navController.navigate("cart")
-        }) {
-            Text(text = "Ir al carrito")
+        Button(onClick = { navController.navigate("pizzaList") }) {
+            Text("Seleccionar Pizzas")
         }
-        // Puedes agregar más elementos aquí, por ejemplo, una lista de pizzas
+        Spacer(modifier = Modifier.height(16.dp))
+        Button(onClick = { navController.navigate("beverages") }) {
+            Text("Seleccionar Bebidas")
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        Button(onClick = { navController.navigate("cart") }) {
+            Text("Ver Carrito")
+        }
     }
 }

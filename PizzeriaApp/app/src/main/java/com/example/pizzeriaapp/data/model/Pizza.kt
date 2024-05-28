@@ -1,4 +1,4 @@
-package com.example.pizzeriaapp.model
+package com.example.pizzeriaapp.data.model
 
 data class Pizza(
     var id: String,

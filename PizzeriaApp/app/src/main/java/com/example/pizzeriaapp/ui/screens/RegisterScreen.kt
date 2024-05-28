@@ -25,7 +25,7 @@ fun RegisterScreen(navController: NavController, viewModel: UserViewModel) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text(text = "Registro", style = MaterialTheme.typography.h5)
+        Text(text = "Registro de Usuario", style = MaterialTheme.typography.h5)
         Spacer(modifier = Modifier.height(16.dp))
         OutlinedTextField(
             value = email,
@@ -57,17 +57,20 @@ fun RegisterScreen(navController: NavController, viewModel: UserViewModel) {
                 onClick = {
                     if (password == confirmPassword) {
                         isLoading = true
-                        viewModel.registerUser(email, password, onSuccess = {
-                            isLoading = false
-                            navController.navigate("login") {
-                                popUpTo("register") { inclusive = true }
+                        viewModel.registerUser(
+                            email,
+                            password,
+                            onSuccess = {
+                                isLoading = false
+                                navController.navigate("login") {
+                                    popUpTo("register") { inclusive = true }
+                                }
+                            },
+                            onFailure = { error ->
+                                isLoading = false
+                                errorMessage = error.message
                             }
-                        }, onFailure = { error ->
-                            isLoading = false
-                            errorMessage = error.message
-                        })
-                    } else {
-                        errorMessage = "Las contraseñas no coinciden"
+                        )
                     }
                 },
                 modifier = Modifier.fillMaxWidth()
@@ -78,12 +81,6 @@ fun RegisterScreen(navController: NavController, viewModel: UserViewModel) {
         errorMessage?.let {
             Spacer(modifier = Modifier.height(16.dp))
             Text(text = it, color = MaterialTheme.colors.error)
-        }
-        Spacer(modifier = Modifier.height(16.dp))
-        TextButton(onClick = {
-            navController.navigate("login")
-        }) {
-            Text("Ya tengo una cuenta")
         }
     }
 }

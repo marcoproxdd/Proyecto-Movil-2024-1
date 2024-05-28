@@ -1,60 +1,103 @@
 package com.example.pizzeriaapp.ui.screens
 
-import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material.*
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavHostController
-import com.example.pizzeriaapp.model.Pizza
+import androidx.navigation.NavController
+import com.example.pizzeriaapp.data.model.Pizza
 import com.example.pizzeriaapp.viewmodel.PizzaViewModel
 
-@SuppressLint("UnusedMaterialScaffoldPaddingParameter")
 @Composable
-fun PizzaListScreen(navController: NavHostController, pizzaViewModel: PizzaViewModel) {
-    val pizzas by pizzaViewModel.pizzas.collectAsState()
+fun PizzaListScreen(navController: NavController, viewModel: PizzaViewModel) {
+    var pizzaId by remember { mutableStateOf("") }
+    var name by remember { mutableStateOf("") }
+    var description by remember { mutableStateOf("") }
+    var price by remember { mutableStateOf("") }
+    var pizza by remember { mutableStateOf<Pizza?>(null) }
+    var errorMessage by remember { mutableStateOf<String?>(null) }
+    var isLoading by remember { mutableStateOf(false) }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(title = { Text("Lista de Pizzas") })
-        }
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
     ) {
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+        Text(text = "Gestión de Pizzas", style = MaterialTheme.typography.h5)
+        Spacer(modifier = Modifier.height(16.dp))
+        OutlinedTextField(
+            value = pizzaId,
+            onValueChange = { pizzaId = it },
+            label = { Text("Pizza ID") },
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        OutlinedTextField(
+            value = name,
+            onValueChange = { name = it },
+            label = { Text("Name") },
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        OutlinedTextField(
+            value = description,
+            onValueChange = { description = it },
+            label = { Text("description") },
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        OutlinedTextField(
+            value = price,
+            onValueChange = { price = it },
+            label = { Text("Price") },
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        Button(
+            onClick = {
+                isLoading = true
+                viewModel.savePizza(Pizza(pizzaId, name, description, price.toDouble()))
+                isLoading = false
+            },
+            modifier = Modifier.fillMaxWidth()
         ) {
-            items(pizzas) { pizza ->
-                PizzaItem(pizza = pizza, onAddToCart = { pizzaViewModel.addToCart(pizza) })
-            }
+            Text("Save Pizza")
         }
-    }
-}
-
-@Composable
-fun PizzaItem(pizza: Pizza, onAddToCart: (Pizza) -> Unit) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        elevation = 4.dp
-    ) {
-        Column(
-            modifier = Modifier.padding(16.dp)
+        Spacer(modifier = Modifier.height(16.dp))
+        Button(
+            onClick = {
+                isLoading = true
+                viewModel.getPizza(pizzaId) {
+                    pizza = it
+                    isLoading = false
+                }
+            },
+            modifier = Modifier.fillMaxWidth()
         ) {
-            Text(text = pizza.name, style = MaterialTheme.typography.h6)
-            Text(text = pizza.description, style = MaterialTheme.typography.body2)
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(text = "Precio: $${pizza.price}", style = MaterialTheme.typography.body1)
-            Spacer(modifier = Modifier.height(8.dp))
-            Button(onClick = { onAddToCart(pizza) }) {
-                Text("Agregar al carrito")
-            }
+            Text("Load Pizza")
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        pizza?.let {
+            Text("Loaded Pizza: ${it.name} - ${it.description} - $${it.price}")
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        Button(
+            onClick = {
+                isLoading = true
+                viewModel.deletePizza(pizzaId)
+                isLoading = false
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Delete Pizza")
+        }
+        errorMessage?.let {
+            Spacer(modifier = Modifier.height(16.dp))
+            Text(text = it, color = MaterialTheme.colors.error)
         }
     }
 }

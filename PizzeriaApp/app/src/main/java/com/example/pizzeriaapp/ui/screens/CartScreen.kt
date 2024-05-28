@@ -17,6 +17,7 @@ import com.example.pizzeriaapp.viewmodel.CartViewModel
 
 @Composable
 fun CartScreen(navController: NavController, viewModel: CartViewModel) {
+
     val cartItems by viewModel.cartItems.collectAsState(initial = emptyList())
 
     Column(modifier = Modifier.fillMaxSize()) {

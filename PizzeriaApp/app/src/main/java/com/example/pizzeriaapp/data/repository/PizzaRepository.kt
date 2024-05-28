@@ -1,5 +1,5 @@
 package com.example.pizzeriaapp.data.repository
-import com.example.pizzeriaapp.model.Pizza
+import com.example.pizzeriaapp.data.model.Pizza
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.tasks.await
 

@@ -3,40 +3,40 @@ package com.example.pizzeriaapp.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.pizzeriaapp.data.model.Order
-import com.example.pizzeriaapp.data.repository.OrderRepository
+import com.example.pizzeriaapp.data.repository.FirestoreService
 import kotlinx.coroutines.launch
 
 class OrderViewModel : ViewModel() {
-    private val repository = OrderRepository()
-    val orders = mutableListOf<Order>()
 
-    fun fetchOrders(onComplete: () -> Unit) {
+    fun saveOrder(order: Order) {
         viewModelScope.launch {
-            val fetchedOrders = repository.getOrders()
-            orders.clear()
-            orders.addAll(fetchedOrders)
-            onComplete()
+            try {
+                FirestoreService.saveOrder(order)
+            } catch (e: Exception) {
+                // Manejar el error
+            }
         }
     }
 
-    fun placeOrder(order: Order, onComplete: () -> Unit) {
+    fun getOrder(id: String, callback: (Order?) -> Unit) {
         viewModelScope.launch {
-            repository.placeOrder(order)
-            onComplete()
+            try {
+                val order = FirestoreService.getOrder(id)
+                callback(order)
+            } catch (e: Exception) {
+                // Manejar el error
+                callback(null)
+            }
         }
     }
 
-    fun deleteOrder(orderId: String, onComplete: () -> Unit) {
+    fun deleteOrder(id: String) {
         viewModelScope.launch {
-            repository.deleteOrder(orderId)
-            onComplete()
-        }
-    }
-
-    fun updateOrder(order: Order, onComplete: () -> Unit) {
-        viewModelScope.launch {
-            repository.updateOrder(order)
-            onComplete()
+            try {
+                FirestoreService.deleteOrder(id)
+            } catch (e: Exception) {
+                // Manejar el error
+            }
         }
     }
 }
